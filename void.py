@@ -1,4 +1,4 @@
-
+from telethon.sessions import StringSession
 from telethon import TelegramClient, events
 import os
 from dotenv import load_dotenv
