@@ -6,11 +6,16 @@ import asyncio
 
 load_dotenv()
 
-api_id = int(os.getenv("API_ID"))
-api_hash = os.getenv("API_HASH")
+API_ID = int(os.getenv("API_ID"))
+API_HASH = os.getenv("API_HASH")
+STRING_SESSION = os.environ["STRING_SESSION"]
 session = "autosave"
 
-client = TelegramClient(session, api_id, api_hash)
+client = TelegramClient(
+    StringSession(STRING_SESSION),
+    API_ID,
+    API_HASH
+)
 
 
 @client.on(events.NewMessage)
